@@ -234,12 +234,12 @@ class Seg14x4(HT16K33):
         """
 
         if count >= 0:
-            offset = 0
+            indices = range((self._chars - count) * 2)
         else:
-            offset = 2
-        for i in range((self._chars - 1) * 2):
+            indices = range(self._chars * 2 - 1, -2 * count - 1, -1)
+        for i in indices:
             self._set_buffer(
-                self._adjusted_index(i + offset),
+                self._adjusted_index(i),
                 self._get_buffer(self._adjusted_index(i + 2 * count)),
             )
 
@@ -464,12 +464,12 @@ class _AbstractSeg7x4(Seg14x4):
         """
 
         if count >= 0:
-            offset = 0
+            indices = range(self._chars - count)
         else:
-            offset = 1
-        for i in range(self._chars - 1):
+            indices = range(self._chars - 1, -count - 1, -1)
+        for i in indices:
             self._set_buffer(
-                self._adjusted_index(i + offset),
+                self._adjusted_index(i),
                 self._get_buffer(self._adjusted_index(i + count)),
             )
 
